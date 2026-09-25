@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #F6F5F0;
+  color: #182420;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+::selection {
+  background-color: #C89B4A;
+  color: #0b2b26;
+}
+
+.font-display {
+  font-family: 'Fraunces', serif;
+}
+
+/* Custom focus ring for accessibility */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 2px solid #C89B4A;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* thin decorative rule */
+.rule {
+  height: 1px;
+  background: linear-gradient(90deg, rgba(18,70,63,0.25), rgba(18,70,63,0));
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.grain-bg {
+  background-image: radial-gradient(rgba(18,36,32,0.05) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.input {
+  width: 100%;
+  border: 1px solid rgba(18, 70, 63, 0.18);
+  background-color: #ffffff;
+  border-radius: 0.75rem;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.95rem;
+  color: #182420;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input:focus {
+  border-color: #c89b4a;
+  box-shadow: 0 0 0 3px rgba(200, 155, 74, 0.18);
+  outline: none;
+}
