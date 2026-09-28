@@ -1,61 +1,120 @@
 import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
+import { ArrowUpRight, Mail, MapPin, Menu, MessageCircle, Phone, X } from "lucide-react";
 import Logo from "./Logo";
-
-const LINKS = [
-  { href: "#about", label: "About" },
-  { href: "#expertise", label: "Expertise" },
-  { href: "#journey", label: "Journey" },
-  { href: "#testimonials", label: "Testimonials" },
-  { href: "#booking", label: "Book a visit" },
-];
+import { BOOK_LINK, NAV_LINKS, SITE, whatsappLink } from "../data/site";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState("");
 
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 26, mass: 0.3 });
+
+  // solid/blurred navbar once the page has scrolled
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    window.addEventListener("scroll", onScroll);
+    const onScroll = () => setScrolled(window.scrollY > 14);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // highlight the section currently in view
+  useEffect(() => {
+    const sections = NAV_LINKS.map((l) => document.querySelector(l.href)).filter(Boolean);
+    if (!sections.length) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActive(`#${entry.target.id}`);
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px", threshold: 0 },
+    );
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  // lock background scroll + allow Esc to close the mobile drawer
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-50 transition-colors duration-300 ${
-        scrolled ? "bg-sand-50/90 backdrop-blur-md shadow-[0_1px_0_0_rgba(18,36,32,0.08)]" : "bg-transparent"
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? "border-b border-teal-900/10 bg-sand-50/85 shadow-[0_14px_40px_-30px_rgba(11,43,38,0.7)] backdrop-blur-xl"
+          : "border-b border-transparent bg-transparent"
       }`}
     >
-      <nav className="mx-auto max-w-6xl px-5 sm:px-8 h-20 flex items-center justify-between">
-        <a href="#top" className="focus-visible:outline-none">
+      {/* reading progress */}
+      <motion.span
+        style={{ scaleX: progress }}
+        className="absolute inset-x-0 bottom-0 block h-[2px] origin-left bg-gradient-to-r from-teal-600 via-gold-400 to-gold-600"
+        aria-hidden="true"
+      />
+
+      <nav className="container-page flex h-[4.5rem] items-center justify-between gap-4 sm:h-20">
+        <a href="#top" className="rounded-2xl" aria-label={`${SITE.doctor} — home`}>
           <Logo />
         </a>
 
-        <ul className="hidden lg:flex items-center gap-9 font-medium text-[15px] text-teal-900/90">
-          {LINKS.slice(0, -1).map((l) => (
-            <li key={l.href}>
-              <a href={l.href} className="relative py-1 hover:text-teal-600 transition-colors group">
-                {l.label}
-                <span className="absolute left-0 -bottom-0.5 h-[1.5px] w-0 bg-gold-500 transition-all duration-300 group-hover:w-full" />
-              </a>
-            </li>
-          ))}
+        <ul className="hidden items-center gap-1 lg:flex">
+          {NAV_LINKS.map((link) => {
+            const isActive = active === link.href;
+            return (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  className={`group relative inline-flex rounded-full px-4 py-2 text-[15px] font-medium transition-colors ${
+                    isActive ? "text-teal-800" : "text-teal-900/75 hover:text-teal-700"
+                  }`}
+                >
+                  {link.label}
+                  <span
+                    className={`absolute inset-x-4 bottom-0.5 h-[1.5px] origin-left rounded-full bg-gradient-to-r from-gold-500 to-gold-600 transition-transform duration-300 ${
+                      isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+                    }`}
+                  />
+                </a>
+              </li>
+            );
+          })}
         </ul>
 
-        <a
-          href="#booking"
-          className="hidden lg:inline-flex items-center rounded-full bg-teal-800 text-sand-50 px-5 py-2.5 text-sm font-semibold hover:bg-teal-700 transition-colors"
-        >
-          Book a visit
-        </a>
+        <div className="hidden items-center gap-3 lg:flex">
+          <a
+            href={SITE.phoneHref}
+            className="hidden items-center gap-2 rounded-full border border-teal-900/15 px-4 py-2.5 text-sm font-semibold text-teal-900/85 transition-colors hover:border-teal-900/40 hover:bg-white/70 xl:inline-flex"
+          >
+            <Phone size={15} className="text-teal-600" />
+            {SITE.phoneDisplay}
+          </a>
+          <a href={BOOK_LINK.href} className="btn-primary group px-5 py-2.5 text-sm">
+            {BOOK_LINK.label}
+            <ArrowUpRight
+              size={16}
+              className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+            />
+          </a>
+        </div>
 
         <button
-          className="lg:hidden text-teal-900 p-2"
+          type="button"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-teal-900/15 bg-white/70 text-teal-900 backdrop-blur transition-colors hover:bg-white lg:hidden"
           onClick={() => setOpen(true)}
-          aria-label="Open menu"
+          aria-label="Open navigation menu"
+          aria-expanded={open}
         >
-          <Menu size={26} />
+          <Menu size={22} />
         </button>
       </nav>
 
@@ -65,40 +124,91 @@ export default function Navbar() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[60] bg-teal-900/40 lg:hidden"
-            onClick={() => setOpen(false)}
+            transition={{ duration: 0.25 }}
+            className="fixed inset-0 z-[70] lg:hidden"
           >
+            <button
+              type="button"
+              aria-label="Close navigation menu"
+              className="absolute inset-0 h-full w-full cursor-default bg-teal-950/60 backdrop-blur-sm"
+              onClick={() => setOpen(false)}
+            />
             <motion.div
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
-              transition={{ type: "tween", duration: 0.3 }}
-              className="absolute right-0 top-0 h-full w-[78%] max-w-xs bg-sand-50 shadow-2xl px-7 py-7 flex flex-col"
-              onClick={(e) => e.stopPropagation()}
+              transition={{ type: "tween", duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              className="absolute right-0 top-0 flex h-full w-[86%] max-w-sm flex-col overflow-y-auto bg-gradient-to-b from-teal-900 via-teal-900 to-teal-950 px-7 pb-10 pt-7 text-sand-50 shadow-2xl"
             >
-              <div className="flex items-center justify-between mb-10">
-                <Logo />
-                <button onClick={() => setOpen(false)} aria-label="Close menu" className="p-2 text-teal-900">
-                  <X size={24} />
+              <div className="flex items-center justify-between">
+                <Logo tone="light" size="sm" />
+                <button
+                  type="button"
+                  onClick={() => setOpen(false)}
+                  aria-label="Close navigation menu"
+                  className="rounded-full border border-sand-50/20 p-2 text-sand-50/90 transition-colors hover:bg-white/10"
+                >
+                  <X size={20} />
                 </button>
               </div>
-              <ul className="flex flex-col gap-6 font-display text-2xl text-teal-900">
-                {LINKS.map((l) => (
-                  <li key={l.href}>
-                    <a href={l.href} onClick={() => setOpen(false)}>
-                      {l.label}
+
+              <div className="mt-8 h-px w-full bg-gradient-to-r from-gold-400/70 to-transparent" />
+
+              <ul className="mt-6 flex flex-col gap-1">
+                {NAV_LINKS.map((link, i) => (
+                  <li key={link.href}>
+                    <a
+                      href={link.href}
+                      onClick={() => setOpen(false)}
+                      className="flex items-baseline gap-4 rounded-2xl px-3 py-3 transition-colors hover:bg-white/[0.06]"
+                    >
+                      <span className="font-display text-xs text-gold-400/80">0{i + 1}</span>
+                      <span className="font-display text-2xl leading-tight">{link.label}</span>
                     </a>
                   </li>
                 ))}
               </ul>
-              <div className="mt-auto pt-8 text-sm text-teal-900/70">
-                <p>Islamabad, Pakistan</p>
-                <p className="mt-1">0333-9780749</p>
+
+              <div className="mt-8 space-y-3 text-sm text-sand-50/75">
+                <a href={SITE.phoneHref} className="flex items-center gap-3 hover:text-sand-50">
+                  <Phone size={15} className="text-gold-400" /> {SITE.phoneDisplay}
+                </a>
+                <a
+                  href={`mailto:${SITE.email}`}
+                  className="flex items-center gap-3 break-all hover:text-sand-50"
+                >
+                  <Mail size={15} className="text-gold-400" /> {SITE.email}
+                </a>
+                <p className="flex items-center gap-3">
+                  <MapPin size={15} className="text-gold-400" /> {SITE.location}
+                </p>
+              </div>
+
+              <div className="mt-auto space-y-3 pt-10">
+                <a
+                  href={BOOK_LINK.href}
+                  onClick={() => setOpen(false)}
+                  className="btn-gold w-full py-3.5 text-sm"
+                >
+                  {BOOK_LINK.label}
+                  <ArrowUpRight size={16} />
+                </a>
+                <a
+                  href={whatsappLink(
+                    `Assalam-o-Alaikum ${SITE.doctor}, I'd like to ask about an appointment.`,
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn w-full border border-sand-50/25 py-3.5 text-sm text-sand-50 hover:bg-white/10"
+                >
+                  <MessageCircle size={16} /> WhatsApp instead
+                </a>
               </div>
             </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
+
     </header>
   );
 }

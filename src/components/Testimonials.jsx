@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
-import { Quote } from "lucide-react";
+import { Quote, Star } from "lucide-react";
+import { SITE } from "../data/site";
 
 // Sample placeholders — swap in real patient testimonials (with permission) before launch.
 const ITEMS = [
@@ -7,54 +8,75 @@ const ITEMS = [
     quote:
       "Sample testimonial — replace with a real patient's words about their recovery experience.",
     context: "Knee rehabilitation patient",
+    initials: "KR",
   },
   {
     quote:
       "Sample testimonial — describe how the treatment plan was explained and how progress felt.",
     context: "Post-surgical recovery patient",
+    initials: "PS",
   },
   {
     quote:
       "Sample testimonial — mention what made the sessions feel supportive and effective.",
     context: "Chronic back pain patient",
+    initials: "CB",
   },
 ];
 
 export default function Testimonials() {
   return (
-    <section id="testimonials" className="bg-sand-100 py-24 sm:py-32">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+    <section id="testimonials" className="relative overflow-hidden bg-sand-100 py-20 sm:py-28 lg:py-32">
+      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+        <div className="absolute -left-20 bottom-10 h-[22rem] w-[22rem] rounded-full bg-teal-200/35 blur-3xl" />
+        <div className="absolute -right-16 top-0 h-[20rem] w-[20rem] rounded-full bg-gold-300/30 blur-3xl" />
+      </div>
+
+      <div className="container-page relative">
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.7 }}
-          className="max-w-xl mb-14"
+          className="mb-14 max-w-xl"
         >
-          <p className="text-gold-600 font-semibold text-sm">Patient experience</p>
-          <h2 className="font-display text-4xl sm:text-5xl text-teal-900 mt-3 leading-[1.1] text-balance">
-            In her patients' words.
-          </h2>
-          <p className="text-teal-900/60 text-sm mt-4">
-            Placeholder quotes shown below — swap these for real patient testimonials once collected.
+          <p className="eyebrow">Patient experience</p>
+          <h2 className="heading-lg mt-3">In {SITE.doctor}'s patients' words.</h2>
+          <p className="mt-4 text-[15px] leading-relaxed text-teal-900/60">
+            Placeholder quotes shown below — swap these for real patient testimonials once
+            collected.
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-3 gap-6">
+        <div className="grid gap-6 md:grid-cols-3">
           {ITEMS.map((t, i) => (
             <motion.figure
               key={t.context}
-              initial={{ opacity: 0, y: 18 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.6, delay: i * 0.08 }}
-              className="bg-sand-50 rounded-2xl p-7 border border-teal-900/10"
+              className="card group flex flex-col p-7 transition-all duration-300 hover:-translate-y-1 hover:border-gold-300/80 hover:shadow-card"
             >
-              <Quote className="text-gold-500 mb-4" size={22} strokeWidth={1.6} />
-              <blockquote className="font-display text-lg text-teal-900 leading-snug italic">
+              <div className="flex items-center justify-between">
+                <span className="inline-flex gap-1" aria-label="Five star rating">
+                  {Array.from({ length: 5 }).map((_, s) => (
+                    <Star key={s} size={14} className="fill-gold-400 text-gold-400" />
+                  ))}
+                </span>
+                <Quote className="text-teal-900/20 transition-colors group-hover:text-gold-400" size={22} strokeWidth={1.8} />
+              </div>
+
+              <blockquote className="mt-5 font-display text-[1.15rem] italic leading-snug text-teal-900">
                 "{t.quote}"
               </blockquote>
-              <figcaption className="text-sm text-teal-900/55 mt-5">{t.context}</figcaption>
+
+              <figcaption className="mt-auto flex items-center gap-3 border-t border-teal-900/10 pt-5 text-sm text-teal-900/60">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-teal-50 text-[12.5px] font-bold text-teal-700">
+                  {t.initials}
+                </span>
+                {t.context}
+              </figcaption>
             </motion.figure>
           ))}
         </div>

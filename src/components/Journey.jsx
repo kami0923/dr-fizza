@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { GraduationCap, Stethoscope } from "lucide-react";
 
 const TIMELINE = [
   {
@@ -40,44 +41,68 @@ const TIMELINE = [
 
 export default function Journey() {
   return (
-    <section id="journey" className="mx-auto max-w-6xl px-5 sm:px-8 py-24 sm:py-32">
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-80px" }}
-        transition={{ duration: 0.7 }}
-        className="max-w-xl mb-16"
-      >
-        <p className="text-gold-600 font-semibold text-sm">Journey</p>
-        <h2 className="font-display text-4xl sm:text-5xl text-teal-900 mt-3 leading-[1.1] text-balance">
-          Five years of study, three hospitals of hands-on practice.
-        </h2>
-      </motion.div>
+    <section id="journey" className="section-y relative">
+      <div className="container-page">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.7 }}
+          className="mb-14 max-w-xl"
+        >
+          <p className="eyebrow">Journey</p>
+          <h2 className="heading-lg mt-3">
+            Five years of study, three hospitals of hands-on practice.
+          </h2>
+          <p className="mt-4 text-[15px] leading-relaxed text-teal-900/60">
+            From pre-medical foundations in Gujrat to supervised clinical training across
+            Islamabad's leading hospitals.
+          </p>
+        </motion.div>
 
-      <div className="relative pl-8 sm:pl-10">
-        <div className="absolute left-[7px] sm:left-[9px] top-2 bottom-2 w-px bg-teal-900/15" />
-        <div className="space-y-12">
-          {TIMELINE.map((item, i) => (
-            <motion.div
-              key={item.title + item.year}
-              initial={{ opacity: 0, x: -12 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.6, delay: i * 0.06 }}
-              className="relative"
-            >
-              <span className="absolute -left-8 sm:-left-10 top-1.5 h-[15px] w-[15px] rounded-full bg-sand-50 border-2 border-gold-500" />
-              <div className="flex flex-col sm:flex-row sm:items-baseline sm:gap-4">
-                <span className="text-sm font-semibold text-gold-600 sm:w-28 shrink-0">{item.year}</span>
-                <div>
-                  <p className="text-xs uppercase tracking-wide text-teal-900/45 mb-1">{item.kind}</p>
-                  <h3 className="font-display text-xl sm:text-2xl text-teal-900">{item.title}</h3>
-                  <p className="text-teal-700 font-medium text-[15px] mt-0.5">{item.place}</p>
-                  <p className="text-teal-900/70 text-[15px] mt-2 max-w-xl leading-relaxed">{item.text}</p>
-                </div>
-              </div>
-            </motion.div>
-          ))}
+        <div className="relative">
+          <span
+            className="absolute bottom-4 left-[19px] top-3 w-[2px] rounded-full bg-gradient-to-b from-gold-400/80 via-teal-300/70 to-transparent sm:left-[23px]"
+            aria-hidden="true"
+          />
+
+          <ol className="space-y-5 sm:space-y-7">
+            {TIMELINE.map((item, i) => {
+              const Icon = item.kind === "Education" ? GraduationCap : Stethoscope;
+              return (
+                <motion.li
+                  key={`${item.title}-${item.year}-${i}`}
+                  initial={{ opacity: 0, x: -14 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, margin: "-60px" }}
+                  transition={{ duration: 0.6, delay: i * 0.06 }}
+                  className="relative pl-14 sm:pl-20"
+                >
+                  <span className="absolute left-0 top-5 flex h-10 w-10 items-center justify-center rounded-full border border-teal-200/80 bg-white text-teal-700 shadow-soft sm:h-11 sm:w-11">
+                    <Icon size={17} strokeWidth={1.8} />
+                  </span>
+
+                  <article className="card p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-gold-300/70 hover:shadow-card">
+                    <div className="flex flex-wrap items-center gap-3">
+                      <span className="inline-flex items-center rounded-full bg-teal-50 px-3 py-1 text-[12.5px] font-semibold text-teal-700">
+                        {item.year}
+                      </span>
+                      <span className="text-[10.5px] font-bold uppercase tracking-[0.16em] text-gold-600">
+                        {item.kind}
+                      </span>
+                    </div>
+                    <h3 className="mt-3 font-display text-xl text-teal-900 sm:text-[1.4rem]">
+                      {item.title}
+                    </h3>
+                    <p className="mt-1 text-[15px] font-semibold text-teal-600">{item.place}</p>
+                    <p className="mt-2.5 max-w-2xl text-[15px] leading-relaxed text-teal-900/70">
+                      {item.text}
+                    </p>
+                  </article>
+                </motion.li>
+              );
+            })}
+          </ol>
         </div>
       </div>
     </section>
