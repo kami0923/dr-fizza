@@ -3,39 +3,39 @@ import { GraduationCap, Stethoscope } from "lucide-react";
 
 const TIMELINE = [
   {
-    year: "2019 – 2021",
+    year: "2015",
     kind: "Education",
     title: "F.Sc. Pre-Medical",
     place: "Punjab College, Gujrat",
-    text: "Built the scientific foundation in biology, chemistry and physics that led into clinical study.",
+    text: "Completed F.Sc. Pre-Medical in 2015, building the scientific foundation in biology, chemistry and physics that led into clinical study.",
   },
   {
-    year: "2021 – 2026",
+    year: "2015 – 2019",
     kind: "Education",
     title: "Doctor of Physical Therapy (DPT)",
-    place: "Abasyn University, Islamabad",
-    text: "Five years of coursework and supervised clinical training in musculoskeletal, neurological and cardiopulmonary rehabilitation.",
+    place: "Islamabad, Pakistan",
+    text: "Bachelor's degree in Physical Therapy completed in 2019, with coursework and supervised clinical training in musculoskeletal, neurological and cardiopulmonary rehabilitation.",
   },
   {
-    year: "2025",
-    kind: "Clinical placement",
-    title: "Clinical Internee",
-    place: "CDA Hospital, Islamabad",
-    text: "Assisted in delivering patient-centered care under the supervision of senior physiotherapists.",
-  },
-  {
-    year: "2025",
-    kind: "Clinical placement",
-    title: "Clinical Internee",
-    place: "CMH, Islamabad",
-    text: "Developed clinical skills in patient management and therapeutic exercise prescription.",
-  },
-  {
-    year: "2025",
-    kind: "Clinical placement",
-    title: "Clinical Internee",
+    year: "2018 – 2019",
+    kind: "Internship",
+    title: "Clinical Internship",
     place: "PIMS Hospital, Islamabad",
-    text: "Gained practical experience in patient assessment, treatment planning and rehabilitation under supervision.",
+    text: "Completed clinical internship during her DPT studies, assisting in patient assessment, treatment planning and rehabilitation under supervision of senior physiotherapists.",
+  },
+  {
+    year: "2020 – 2022",
+    kind: "Education",
+    title: "Master of Orthopedic Manipulative Physical Therapy (M.OMPT)",
+    place: "Islamabad, Pakistan",
+    text: "Specialised postgraduate training in orthopedic manual therapy, advanced musculoskeletal assessment and evidence-based manipulative techniques. Completed her master's degree in 2022.",
+  },
+  {
+    year: "2022 – Present",
+    kind: "Experience",
+    title: "Senior Physiotherapist",
+    place: "AK Physiotherapy & Rehab, Islamabad",
+    text: "Providing personalised orthopedic and post-surgical rehabilitation, manual therapy and therapeutic exercise programmes for patients recovering from injury and surgery. Practicing since completing her master's degree.",
   },
 ];
 
@@ -52,11 +52,11 @@ export default function Journey() {
         >
           <p className="eyebrow">Journey</p>
           <h2 className="heading-lg mt-3">
-            Five years of study, three hospitals of hands-on practice.
+            From pre-medical foundations to specialist musculoskeletal care.
           </h2>
           <p className="mt-4 text-[15px] leading-relaxed text-teal-900/60">
-            From pre-medical foundations in Gujrat to supervised clinical training across
-            Islamabad's leading hospitals.
+            From F.Sc. in 2015 to completing her DPT in 2019, an M.OMPT master's
+            in 2022, and years of hands-on clinical practice since.
           </p>
         </motion.div>
 

@@ -28,7 +28,7 @@ export default function FloatingCta() {
           target="_blank"
           rel="noopener noreferrer"
           className="group fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 rounded-full bg-teal-800 px-4 py-3.5 text-sm font-semibold text-sand-50 shadow-lift transition-colors hover:bg-teal-700 sm:bottom-7 sm:right-7"
-          aria-label="Chat with Dr. HM on WhatsApp"
+          aria-label="Chat with Dr. Fizza on WhatsApp"
         >
           <span className="absolute inset-0 -z-10 rounded-full bg-teal-500/40 animate-pulse-soft" aria-hidden="true" />
           <MessageCircle size={20} className="transition-transform group-hover:scale-110" />

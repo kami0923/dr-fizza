@@ -1,6 +1,6 @@
-# Dr. HM — Physiotherapy Portfolio & Booking Website
+# Dr. Fizza — Physiotherapy Portfolio & Booking Website
 
-A React + Vite + Tailwind CSS website for **Dr. HM (DPT)** of **AK Physiotherapy & Rehab**,
+A React + Vite + Tailwind CSS website for **Dr. Fizza (DPT, M.OMPT)** of **AK Physiotherapy & Rehab**,
 combining a professional portfolio with a WhatsApp-based appointment booking form.
 
 ## Run it locally
@@ -38,19 +38,19 @@ Vercel, GitHub Pages, Hostinger, etc.
   permission) and remove the placeholder note under the heading.
 - **Contact details are placeholders**: `phoneDisplay` (`0300-0000000`),
   `phoneHref` (`tel:+923000000000`), `whatsapp` (`923000000000`) and `email`
-  (`dr.hm@example.com`) in `src/data/site.js` are dummy values. Swap in the
+  (`dr.fizza@example.com`) in `src/data/site.js` are dummy values. Swap in the
   real WhatsApp number and email address before launch — the navbar, booking
   form, footer and floating WhatsApp button all read from those fields.
 - **Hero portrait**: `src/components/HeroFigure.jsx` is an original vector
   illustration (an editorial-style vector portrait) — it is **not** a photo and
   not an AI-generated image of any real person. To use a real photograph of
-  Dr. HM instead, put the file in `public/` (e.g. `public/dr-hm.jpg`) and
+  Dr. Fizza instead, put the file in `public/` (e.g. `public/dr-fizza.jpg`) and
   render it inside `src/components/Hero.jsx`:
 
   ```jsx
   <img
-    src="/dr-hm.jpg"
-    alt="Dr. HM, DPT"
+    src="/dr-fizza.jpg"
+    alt="Dr. Fizza, DPT, M.OMPT"
     className="h-auto w-full object-cover"
   />
   ```

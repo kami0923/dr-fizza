@@ -1,11 +1,11 @@
-// Editorial-style vector portrait of Dr. HM (DPT): a hijab-wearing
+// Editorial-style vector portrait of Dr. Fizza (DPT, M.OMPT): a hijab-wearing
 // physiotherapist in a lab coat, framed inside a gold-lined arch. Built entirely
 // from gradients and layered shapes — no photo, no AI-generated imagery, and not
 // a depiction of any specific real person.
 //
 // To use a real photograph instead, drop the file in `public/` (for example
-// `public/dr-hm.jpg`) and render it as:
-//   <img src="/dr-hm.jpg" alt="Dr. HM, DPT"
+// `public/dr-fizza.jpg`) and render it as:
+//   <img src="/dr-fizza.jpg" alt="Dr. Fizza, DPT, M.OMPT"
 //        className="h-auto w-full object-cover" />
 export default function HeroFigure({ className = "" }) {
   return (
@@ -14,7 +14,7 @@ export default function HeroFigure({ className = "" }) {
       className={className}
       xmlns="http://www.w3.org/2000/svg"
       role="img"
-      aria-label="Portrait illustration of Dr. HM, a physiotherapist in a lab coat"
+      aria-label="Portrait illustration of Dr. Fizza, a physiotherapist in a lab coat"
     >
       <defs>
         {/* arch-shaped clip keeps every layer inside the frame */}

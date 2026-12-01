@@ -87,7 +87,7 @@ export default function Logo({
             isLight ? "text-sand-50" : "text-teal-900"
           }`}
         >
-          Dr. HM
+          Dr. Fizza, DPT, M.OMPT
         </span>
         <span
           className={`mt-0.5 block text-[9.5px] font-bold uppercase tracking-[0.12em] sm:text-[10.5px] sm:tracking-[0.19em] ${

@@ -1,14 +1,14 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight, BadgeCheck, Languages, MapPin, Sparkles, Stethoscope } from "lucide-react";
-import HeroFigure from "./HeroFigure";
+//import HeroFigure from "./HeroFigure";
 import { BOOK_LINK, SITE } from "../data/site";
 
 const ease = [0.22, 1, 0.36, 1];
 
 const STATS = [
-  { value: "3", label: "Hospital placements" },
-  { value: "5 yrs", label: "DPT programme" },
   { value: "3", label: "Languages spoken" },
+  { value: "7 yrs", label: "DPT + M.OMPT training" },
+  { value: "2+", label: "Years in practice" },
 ];
 
 export default function Hero() {
@@ -93,7 +93,7 @@ export default function Hero() {
           <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-2.5 text-[13px] text-teal-900/65">
             <li className="inline-flex items-center gap-2">
               <BadgeCheck size={15} className="text-gold-600" />
-              DPT · Abasyn University, Islamabad
+              DPT · Class of 2019
             </li>
             <li className="inline-flex items-center gap-2">
               <Languages size={15} className="text-gold-600" />
@@ -116,16 +116,19 @@ export default function Hero() {
           <div className="relative">
             <div className="arch-frame overflow-hidden border border-white/70 bg-white/60 p-2 shadow-lift backdrop-blur">
               <div className="arch-frame overflow-hidden bg-gradient-to-b from-teal-50/70 to-sand-50">
-                <HeroFigure className="h-auto w-full" />
-              </div>
+<img
+  src="/dr.png"
+  alt="Dr. Fizza, physiotherapist"
+  className="block h-auto w-full object-cover"
+/>              </div>
             </div>
 
             <FloatCard
               className="-left-3 top-20 sm:-left-10"
               delay={0.55}
               icon={BadgeCheck}
-              title="DPT · Class of 2026"
-              subtitle="Abasyn University"
+              title="DPT · Class of 2019"
+              subtitle="Bachelor of Physical Therapy"
             />
             <FloatCard
               className="-right-3 bottom-24 sm:-right-8"
@@ -144,7 +147,7 @@ export default function Hero() {
 
           {/* mobile credential strip (floating cards are hidden on small screens) */}
           <ul className="mt-6 flex flex-wrap justify-center gap-2 sm:hidden">
-            <li className="chip">DPT · Class of 2026</li>
+            <li className="chip">DPT · Class of 2019</li>
             <li className="chip">Assessment first</li>
           </ul>
         </motion.div>

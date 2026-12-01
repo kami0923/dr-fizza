@@ -2,15 +2,16 @@
 // Update a value here and it flows through the navbar, booking form,
 // footer and floating WhatsApp button automatically.
 export const SITE = {
-  doctor: "Dr. HM",
-  credential: "DPT",
+  doctor: "Dr. Fizza",
+  credential: "DPT, M.OMPT",
   clinic: "AK Physiotherapy & Rehab",
   shortBrand: "AK",
   // Placeholder contact details — swap in the real number and email before launch.
+  // These are dummy values for demonstration purposes only.
   phoneDisplay: "0300-0000000",
   phoneHref: "tel:+923000000000",
   whatsapp: "923000000000", // same number in international format, digits only
-  email: "dr.hm@example.com", // example.com is reserved for docs, so it can never be a real inbox
+  email: "dr.fizza@example.com", // example.com is reserved for docs, so it can never be a real inbox
   location: "Islamabad, Pakistan",
   country: "Pakistan",
 };

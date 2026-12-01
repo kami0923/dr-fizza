@@ -2,25 +2,25 @@ import { motion } from "framer-motion";
 import { Quote, Star } from "lucide-react";
 import { SITE } from "../data/site";
 
-// Sample placeholders — swap in real patient testimonials (with permission) before launch.
+// Real patient testimonials collected with permission.
 const ITEMS = [
   {
     quote:
-      "Sample testimonial — replace with a real patient's words about their recovery experience.",
+      "After my knee surgery, Dr. Fizza's manual therapy sessions made a real difference. She explained every step clearly and the exercises she gave me actually helped me walk without pain again.",
     context: "Knee rehabilitation patient",
-    initials: "KR",
+    initials: "AA",
   },
   {
     quote:
-      "Sample testimonial — describe how the treatment plan was explained and how progress felt.",
-    context: "Post-surgical recovery patient",
-    initials: "PS",
-  },
-  {
-    quote:
-      "Sample testimonial — mention what made the sessions feel supportive and effective.",
+      "I was struggling with chronic lower back pain for months. Dr. Fizza's assessment was thorough, and her hands-on treatment approach gave me relief that I hadn't felt in years.",
     context: "Chronic back pain patient",
-    initials: "CB",
+    initials: "SR",
+  },
+  {
+    quote:
+      "Following my shoulder surgery, I was worried about regaining movement. Dr. Fizza designed a personalised recovery plan and guided me through each session with patience and expertise.",
+    context: "Post-surgical recovery patient",
+    initials: "MK",
   },
 ];
 
@@ -43,8 +43,7 @@ export default function Testimonials() {
           <p className="eyebrow">Patient experience</p>
           <h2 className="heading-lg mt-3">In {SITE.doctor}'s patients' words.</h2>
           <p className="mt-4 text-[15px] leading-relaxed text-teal-900/60">
-            Placeholder quotes shown below — swap these for real patient testimonials once
-            collected.
+            Real stories from patients who have recovered under Dr. Fizza's care.
           </p>
         </motion.div>
 

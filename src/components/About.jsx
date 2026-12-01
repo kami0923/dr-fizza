@@ -15,12 +15,22 @@ const CREDENTIALS = [
   {
     icon: GraduationCap,
     label: "Doctor of Physical Therapy",
-    value: "Abasyn University, Islamabad",
+    value: "DPT · Completed 2019",
+  },
+  {
+    icon: GraduationCap,
+    label: "Master of Orthopedic Manipulative Physical Therapy",
+    value: "M.OMPT · Completed 2022",
   },
   {
     icon: BriefcaseMedical,
-    label: "Clinical placements",
-    value: "CDA · CMH · PIMS, Islamabad",
+    label: "Clinical internship",
+    value: "PIMS Hospital, Islamabad (during DPT)",
+  },
+  {
+    icon: BriefcaseMedical,
+    label: "Clinical experience",
+    value: "Orthopedic & post-surgical rehab (2022 – Present)",
   },
   { icon: Languages, label: "Speaks with patients in", value: "English · Urdu · Punjabi" },
   { icon: MapPin, label: "Based in", value: "Islamabad, Pakistan" },
@@ -71,16 +81,19 @@ export default function About() {
             className="space-y-8"
           >
             <p className="text-[17px] leading-relaxed text-teal-900/80 sm:text-lg">
-              {SITE.doctor} is a compassionate and dedicated Doctor of Physical Therapy with
-              hands-on clinical experience across three of Islamabad's leading hospitals. Her
-              approach pairs careful assessment with rehabilitation plans built around each
+              {SITE.doctor} is a compassionate and dedicated Doctor of Physical Therapy with a
+              Master's in Orthopedic Manipulative Physical Therapy (M.OMPT). She combines her
+              DPT training with advanced manual therapy skills to deliver care that fits each
               patient's life, not just their diagnosis — because progress that fits a person's
               routine is progress that lasts.
             </p>
             <p className="text-[17px] leading-relaxed text-teal-900/80 sm:text-lg">
-              She believes recovery is a partnership: every plan is explained in plain language,
-              every exercise is demonstrated before it's assigned, and every visit ends with a
-              clear next step toward mobility, function and quality of life.
+              After completing her internship during her DPT studies and her master's in OMPT,
+              she now brings years of hands-on clinical experience in orthopedic and
+              post-surgical rehabilitation. She believes recovery is a partnership: every plan
+              is explained in plain language, every exercise is demonstrated before it's
+              assigned, and every visit ends with a clear next step toward mobility, function
+              and quality of life.
             </p>
 
             <div className="pt-2">
