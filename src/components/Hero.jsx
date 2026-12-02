@@ -117,7 +117,7 @@ export default function Hero() {
             <div className="arch-frame overflow-hidden border border-white/70 bg-white/60 p-2 shadow-lift backdrop-blur">
               <div className="arch-frame overflow-hidden bg-gradient-to-b from-teal-50/70 to-sand-50">
 <img
-  src="/dr.png"
+  src="/dr2.png"
   alt="Dr. Fizza, physiotherapist"
   className="block h-auto w-full object-cover"
 />              </div>

@@ -36,10 +36,9 @@ Vercel, GitHub Pages, Hostinger, etc.
 - **Testimonials**: `src/components/Testimonials.jsx` currently has placeholder
   quotes and star ratings. Replace them with real patient testimonials (with
   permission) and remove the placeholder note under the heading.
-- **Contact details are placeholders**: `phoneDisplay` (`0300-0000000`),
-  `phoneHref` (`tel:+923000000000`), `whatsapp` (`923000000000`) and `email`
-  (`dr.fizza@example.com`) in `src/data/site.js` are dummy values. Swap in the
-  real WhatsApp number and email address before launch — the navbar, booking
+- **Contact details**: `phoneDisplay` (`0305-9454493`), `phoneHref`
+  (`tel:+923059454493`), `whatsapp` (`923059454493`) and `email`
+  (`drfizzashafi@gmail.com`) live in `src/data/site.js`. The navbar, booking
   form, footer and floating WhatsApp button all read from those fields.
 - **Hero portrait**: `src/components/HeroFigure.jsx` is an original vector
   illustration (an editorial-style vector portrait) — it is **not** a photo and
