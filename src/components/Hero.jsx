@@ -8,7 +8,7 @@ const ease = [0.22, 1, 0.36, 1];
 const STATS = [
   { value: "3", label: "Languages spoken" },
   { value: "7 yrs", label: "DPT + M.OMPT training" },
-  { value: "2+", label: "Years in practice" },
+  { value: "5+", label: "Years in practice" },
 ];
 
 export default function Hero() {

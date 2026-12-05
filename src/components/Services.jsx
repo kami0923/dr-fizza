@@ -27,11 +27,13 @@ export default function Services() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.7 }}
-          className="mb-16 max-w-3xl text-center"
+          className="mb-12 grid items-end gap-5 lg:grid-cols-[1fr_420px]"
         >
-          <p className="eyebrow mx-auto">Our Services</p>
-          <h2 className="heading-lg mt-3">Every treatment built around your body.</h2>
-          <p className="mt-5 text-[15px] leading-relaxed text-teal-900/60 max-w-2xl mx-auto">
+          <div>
+            <p className="eyebrow">Our Services</p>
+            <h2 className="heading-lg mt-3 max-w-xl">Every treatment built around your body.</h2>
+          </div>
+          <p className="text-[15px] leading-[1.8] text-teal-900/60 lg:pb-1">
             Dr. Fizza combines hands-on manual therapy, electrotherapy, dry needling and cupping
             into one personalised plan — no guesswork, just evidence-based care that gets you moving
             again. Whether you&rsquo;re recovering from injury, surgery, or everyday wear, each
@@ -39,10 +41,9 @@ export default function Services() {
           </p>
         </motion.div>
 
-        <div className="space-y-16 lg:space-y-24">
+        <div className="space-y-5 lg:space-y-6">
           {SERVICES_WITH_IMAGES.map((service, i) => {
             const Icon = ICONS[service.title] || Sparkles;
-            const imageLeft = i % 2 === 0;
             return (
               <motion.div
                 key={service.title}
@@ -50,30 +51,32 @@ export default function Services() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-100px" }}
                 transition={{ duration: 0.6, delay: i * 0.1 }}
-                className={`group relative overflow-hidden flex-col lg:flex ${imageLeft ? "" : "lg:flex-row-reverse"} rounded-3xl border border-teal-900/10 bg-white/80 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-gold-300/60 hover:shadow-card`}
+                className="group relative grid overflow-hidden rounded-[24px] border border-teal-900/10 bg-white shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-gold-400/50 hover:shadow-card sm:min-h-[280px] sm:grid-cols-[56%_44%] lg:min-h-[300px] lg:grid-cols-[58%_42%]"
               >
-                <div className="relative h-48 lg:h-64 lg:w-[45%] shrink-0">
+                <div className="flex flex-col justify-center px-5 py-6 sm:px-8 sm:py-8 lg:px-10">
+                  <div className="mb-4 flex items-center gap-3">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gold-400/15 text-gold-700">
+                      <Icon size={17} strokeWidth={1.9} />
+                    </span>
+                    <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-gold-700">
+                      0{i + 1} / Treatment
+                    </span>
+                  </div>
+                  <h3 className="mb-3 font-display text-[22px] leading-tight text-teal-900 sm:text-2xl lg:text-[30px]">
+                    {service.title}
+                  </h3>
+                  <p className="max-w-xl text-[13px] leading-[1.75] text-teal-900/65 sm:text-[14.5px] lg:text-[15px]">
+                    {service.description}
+                  </p>
+                </div>
+                <div className="relative mx-3 mb-3 h-[220px] overflow-hidden rounded-[18px] sm:mx-0 sm:mb-0 sm:ml-0 sm:h-full sm:m-4 sm:ml-0">
                   <img
                     src={service.image}
                     alt={service.title}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.04]"
                     loading="lazy"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-r from-teal-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                  <div className="absolute bottom-0 left-0 p-4 w-full lg:p-6">
-                    <span className="inline-flex items-center justify-center gap-2 rounded-full border border-gold-400/30 bg-gold-400/10 text-gold-300 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em]">
-                      <Icon size={14} strokeWidth={2} />
-                      0{i + 1}
-                    </span>
-                  </div>
-                </div>
-                <div className="p-6 pt-5 lg:p-10 lg:pt-0 lg:w-[55%] flex flex-col justify-center">
-                  <h3 className="mb-2 font-display text-xl text-teal-900 leading-tight">
-                    {service.title}
-                  </h3>
-                  <p className="text-[14.5px] leading-relaxed text-teal-900/70">
-                    {service.description}
-                  </p>
+                  <div className="absolute inset-0 bg-gradient-to-l from-teal-950/15 via-transparent to-teal-950/5" />
                 </div>
               </motion.div>
             );

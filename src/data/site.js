@@ -29,38 +29,38 @@ export const BOOK_LINK = { href: "#booking", label: "Book a visit" };
 export const SERVICES_WITH_IMAGES = [
   {
     title: "Acupuncture",
-    image: "/pic 3.jpeg",
-    description: "Precision needle therapy to relieve pain, reduce inflammation and stimulate natural healing responses.",
+    image: "/acupuncture.jpg",
+    description: "Precision needle therapy to relieve pain, reduce inflammation and stimulate natural healing. Ultra-fine, sterile needles are placed at specific points to calm the nervous system and release tension. This gentle approach can help with chronic pain, headaches, stress and overall wellbeing.",
   },
   {
     title: "Chiropractor",
     image: "/pic 4.jpeg",
-    description: "Gentle spinal and joint adjustments to restore alignment, improve mobility and reduce nervous system stress.",
+    description: "Gentle spinal and joint adjustments restore alignment, improve mobility and ease nervous system stress. Careful, controlled pressure helps the body move freely again and supports back pain, neck stiffness, posture concerns and restricted range of motion.",
   },
   {
     title: "Electrotherapy",
-    image: "/needling.jpeg",
-    description: "Electrical stimulation for muscle re-education, pain control and accelerated tissue repair.",
+    image: "/electrotherapy.webp",
+    description: "Targeted electrical stimulation helps control pain, re-educate muscles and support tissue repair. The treatment activates weakened muscles, improves circulation and can complement exercise and manual therapy. It is especially useful during recovery after injury or surgery.",
   },
   {
     title: "Manual Therapy",
     image: "/exercise.jpeg",
-    description: "Hands-on joint mobilisation and soft-tissue techniques to restore movement and reduce stiffness.",
+    description: "Hands-on joint mobilisation and soft-tissue techniques restore movement and reduce stiffness. Precise techniques loosen tight muscles, free restricted joints and improve circulation. It is ideal for frozen shoulder, back stiffness, limited mobility and post-surgical recovery.",
   },
   {
     title: "Dry Needling",
     image: "/needling.jpeg",
-    description: "Targeted trigger-point release using fine needles to ease muscular tension and chronic pain.",
+    description: "Fine needles target tight muscle knots and trigger points to release tension and ease chronic pain. Treatment improves blood flow and may restore normal muscle movement. It can be helpful for deep aches in the neck, back, shoulders and limbs.",
   },
   {
     title: "Dry Cupping",
     image: "/cupping.jpeg",
-    description: "Suction-based therapy to improve circulation, release fascia and support faster recovery.",
+    description: "Suction cups lift the skin and underlying tissue to improve circulation and release tight fascia. This gentle therapy can reduce muscle tension, ease stubborn knots and support sports recovery when combined with a personalised movement plan.",
   },
   {
     title: "Pain Management",
     image: "/pic 4.jpeg",
-    description: "Comprehensive assessment and evidence-based strategies for acute and chronic pain relief.",
+    description: "A comprehensive assessment identifies the cause of acute or chronic pain and guides an individual treatment plan. Care may combine manual therapy, needling, electrotherapy and movement advice to reduce symptoms, improve function and build confidence for daily life.",
   },
 ];
 
