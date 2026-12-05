@@ -50,7 +50,7 @@ export default function Services() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-100px" }}
                 transition={{ duration: 0.6, delay: i * 0.1 }}
-                className={`group relative overflow-hidden rounded-3xl border border-teal-900/10 bg-white/80 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-gold-300/60 hover:shadow-card ${imageLeft ? "" : "lg:flex-row-reverse"}`}
+                className={`group relative overflow-hidden flex-col lg:flex ${imageLeft ? "" : "lg:flex-row-reverse"} rounded-3xl border border-teal-900/10 bg-white/80 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-gold-300/60 hover:shadow-card`}
               >
                 <div className="relative h-48 lg:h-64 lg:w-[45%] shrink-0">
                   <img
