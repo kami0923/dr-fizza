@@ -39,58 +39,45 @@ export default function Services() {
           </p>
         </motion.div>
 
-        <div className="grid gap-8 lg:grid-cols-2 items-start">
-          {/* Left: narrative paragraphs */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="flex flex-col justify-center lg:pr-8"
-          >
-            <p className="text-[15px] leading-relaxed text-teal-900/70 mb-6">
-              From the first assessment to your final session, every technique is chosen for you —
-              not off a template. We take time to understand how you move, where it hurts, and what
-              recovery looks like in your daily life.
-            </p>
-            <p className="text-[15px] leading-relaxed text-teal-900/70 mb-6">
-              That might mean gentle spinal adjustments, trigger-point release with fine needles,
-              suction-based cupping to release fascia, or targeted electrical stimulation to rebuild
-              strength. Each tool has its place, and we use only what your recovery needs.
-            </p>
-            <p className="text-[15px] leading-relaxed text-teal-900/70">
-              The result: less pain, better movement, and the confidence to get back to what you
-              love.
-            </p>
-          </motion.div>
-
-          {/* Right: service list as descriptive items */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="space-y-6"
-          >
-            {SERVICES_WITH_IMAGES.map((service) => {
-              const Icon = ICONS[service.title] || Sparkles;
-              return (
-                <div key={service.title} className="flex items-start gap-4 group">
-                  <div className="flex-shrink-0 mt-[3px]">
-                    <Icon size={18} strokeWidth={2} className="text-teal-600 group-hover:text-teal-800 transition-colors" />
-                  </div>
-                  <div>
-                    <h3 className="font-display text-base font-semibold text-teal-900 leading-tight">
-                      {service.title}
-                    </h3>
-                    <p className="text-[14px] leading-relaxed text-teal-900/60 mt-0.5">
-                      {service.description}
-                    </p>
+        <div className="space-y-16 lg:space-y-24">
+          {SERVICES_WITH_IMAGES.map((service, i) => {
+            const Icon = ICONS[service.title] || Sparkles;
+            const imageLeft = i % 2 === 0;
+            return (
+              <motion.div
+                key={service.title}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-100px" }}
+                transition={{ duration: 0.6, delay: i * 0.1 }}
+                className={`group relative overflow-hidden rounded-3xl border border-teal-900/10 bg-white/80 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-gold-300/60 hover:shadow-card ${imageLeft ? "" : "lg:flex-row-reverse"}`}
+              >
+                <div className="relative h-48 lg:h-64 lg:w-[45%] shrink-0">
+                  <img
+                    src={service.image}
+                    alt={service.title}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    loading="lazy"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-r from-teal-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  <div className="absolute bottom-0 left-0 p-4 w-full lg:p-6">
+                    <span className="inline-flex items-center justify-center gap-2 rounded-full border border-gold-400/30 bg-gold-400/10 text-gold-300 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em]">
+                      <Icon size={14} strokeWidth={2} />
+                      0{i + 1}
+                    </span>
                   </div>
                 </div>
-              );
-            })}
-          </motion.div>
+                <div className="p-6 pt-5 lg:p-10 lg:pt-0 lg:w-[55%] flex flex-col justify-center">
+                  <h3 className="mb-2 font-display text-xl text-teal-900 leading-tight">
+                    {service.title}
+                  </h3>
+                  <p className="text-[14.5px] leading-relaxed text-teal-900/70">
+                    {service.description}
+                  </p>
+                </div>
+              </motion.div>
+            );
+          })}
         </div>
 
         <div className="mt-16 flex items-center justify-center">

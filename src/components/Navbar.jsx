@@ -86,12 +86,12 @@ export default function Navbar() {
         <div className="hidden items-center gap-3 lg:flex">
           <a
             href={SITE.phoneHref}
-            className="flex items-center gap-2 text-sm font-medium text-teal-900 hover:text-teal-800 transition-colors"
+            className="flex items-center gap-2 rounded-xl border border-teal-900/20 bg-white/80 px-4 py-2.5 text-sm font-semibold text-teal-900 backdrop-blur-sm transition-all hover:border-teal-600/50 hover:bg-white hover:shadow-sm"
           >
             <Phone size={15} className="text-teal-600" />
             <span className="hidden sm:inline">{SITE.phoneDisplay}</span>
           </a>
-          <a href={BOOK_LINK.href} className="btn-primary px-6 py-2.5 text-sm font-semibold">
+          <a href={BOOK_LINK.href} className="btn-primary group px-6 py-2.5 text-sm font-semibold">
             {BOOK_LINK.label}
             <ArrowUpRight
               size={16}
