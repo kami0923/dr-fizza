@@ -51,7 +51,7 @@ export default function Navbar() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "border-b border-teal-900/10 bg-sand-50/95 shadow-lg backdrop-blur-xl"
+          ? "border-b border-teal-900/10 bg-white/90 backdrop-blur-md shadow-sm"
           : "border-b border-transparent bg-transparent"
       }`}
     >
@@ -63,35 +63,20 @@ export default function Navbar() {
       />
 
       <nav className="container-page flex h-[4.5rem] items-center justify-between gap-4 sm:h-20 px-4 sm:px-0">
-        <a href="#top" className="flex items-center gap-3 rounded-2xl px-3 py-2 bg-white/80 backdrop-blur-sm border border-teal-900/10 hover:bg-white/90 transition-all" aria-label={`${SITE.doctor} — home`}>
-          <Logo size="sm" />
-          <span className="hidden sm:inline">
-            <span className="block font-display text-sm font-semibold tracking-tight text-teal-900">
-              Dr. Fizza, DPT, M.OMPT
-            </span>
-            <span className="block text-[10px] font-bold uppercase tracking-[0.15em] text-gold-600">
-              Dr. Fizza Physiotherapy Clinic
-            </span>
-          </span>
+        <a href="#top" className="flex items-center gap-2.5" aria-label={`${SITE.doctor} — home`}>
+          <Logo size="sm" tone="dark" />
         </a>
 
-        <ul className="hidden items-center gap-2 lg:flex">
+        <ul className="hidden items-center gap-7 lg:flex">
           {NAV_LINKS.map((link) => {
             const isActive = active === link.href;
             return (
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className={`group relative inline-flex rounded-full px-4 py-2 text-[15px] font-medium transition-colors ${
-                    isActive ? "text-teal-800" : "text-teal-900/75 hover:text-teal-700"
-                  }`}
+                  className={`text-sm font-medium transition-colors ${isActive ? "text-teal-800" : "text-teal-900/70 hover:text-teal-800"}`}
                 >
                   {link.label}
-                  <span
-                    className={`absolute inset-x-4 bottom-0.5 h-[1.5px] origin-left rounded-full bg-gradient-to-r from-gold-500 to-gold-600 transition-transform duration-300 ${
-                      isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
-                    }`}
-                  />
                 </a>
               </li>
             );
@@ -101,13 +86,12 @@ export default function Navbar() {
         <div className="hidden items-center gap-3 lg:flex">
           <a
             href={SITE.phoneHref}
-            className="flex items-center gap-2 rounded-xl border border-teal-900/20 bg-white/80 px-4 py-2.5 text-sm font-semibold text-teal-900 backdrop-blur-sm transition-all hover:border-teal-600/50 hover:bg-white hover:shadow-sm"
+            className="flex items-center gap-2 text-sm font-medium text-teal-900 hover:text-teal-800 transition-colors"
           >
             <Phone size={15} className="text-teal-600" />
             <span className="hidden sm:inline">{SITE.phoneDisplay}</span>
-            <span className="sm:hidden text-teal-600">📞</span>
           </a>
-          <a href={BOOK_LINK.href} className="btn-primary group px-6 py-2.5 text-sm font-semibold">
+          <a href={BOOK_LINK.href} className="btn-primary px-6 py-2.5 text-sm font-semibold">
             {BOOK_LINK.label}
             <ArrowUpRight
               size={16}
