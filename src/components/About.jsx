@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { BriefcaseMedical, Check, GraduationCap, Languages, MapPin, Quote } from "lucide-react";
+import { BriefcaseMedical, Check, GraduationCap, Languages, MapPin, Quote, ShieldCheck } from "lucide-react";
 import { SITE } from "../data/site";
 
 const SKILLS = [
@@ -15,22 +15,32 @@ const CREDENTIALS = [
   {
     icon: GraduationCap,
     label: "Doctor of Physical Therapy",
-    value: "DPT · Completed 2019",
+    value: "DPT",
   },
   {
     icon: GraduationCap,
     label: "Master of Orthopedic Manipulative Physical Therapy",
-    value: "M.OMPT · Completed 2022",
+    value: "M.OMPT",
+  },
+  {
+    icon: ShieldCheck,
+    label: "UK-Certified Manual Therapist",
+    value: "Advanced manual therapy certification",
   },
   {
     icon: BriefcaseMedical,
     label: "Clinical internship",
-    value: "PIMS Hospital, Islamabad (during DPT)",
+    value: "PIMS Hospital, Islamabad",
   },
   {
     icon: BriefcaseMedical,
     label: "Clinical experience",
-    value: "Orthopedic & post-surgical rehab (2022 – Present)",
+    value: "Orthopedic & post-surgical rehab",
+  },
+  {
+    icon: BriefcaseMedical,
+    label: "Hospital experience",
+    value: "Riphah International Hospital — 5 years",
   },
   { icon: Languages, label: "Speaks with patients in", value: "English · Urdu · Punjabi" },
   { icon: MapPin, label: "Based in", value: "Islamabad, Pakistan" },

@@ -2,6 +2,7 @@ import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
 import Expertise from "./components/Expertise";
+import Services from "./components/Services";
 import Journey from "./components/Journey";
 import Testimonials from "./components/Testimonials";
 import Booking from "./components/Booking";
@@ -22,6 +23,7 @@ export default function App() {
         <Hero />
         <About />
         <Expertise />
+        <Services />
         <Journey />
         <Testimonials />
         <Booking />

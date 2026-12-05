@@ -3,18 +3,18 @@ import { GraduationCap, Stethoscope } from "lucide-react";
 
 const TIMELINE = [
   {
-    year: "2015",
+    year: "2014",
     kind: "Education",
     title: "F.Sc. Pre-Medical",
     place: "Punjab College, Gujrat",
-    text: "Completed F.Sc. Pre-Medical in 2015, building the scientific foundation in biology, chemistry and physics that led into clinical study.",
+    text: "Completed F.Sc. Pre-Medical in 2014, building the scientific foundation in biology, chemistry and physics that led into clinical study.",
   },
   {
-    year: "2015 – 2019",
+    year: "2014 – 2019",
     kind: "Education",
     title: "Doctor of Physical Therapy (DPT)",
     place: "Islamabad, Pakistan",
-    text: "Bachelor's degree in Physical Therapy completed in 2019, with coursework and supervised clinical training in musculoskeletal, neurological and cardiopulmonary rehabilitation.",
+    text: "Bachelor's degree in Physical Therapy completed from 2014 to 2019, with coursework and supervised clinical training in musculoskeletal, neurological and cardiopulmonary rehabilitation.",
   },
   {
     year: "2018 – 2019",
@@ -31,11 +31,23 @@ const TIMELINE = [
     text: "Specialised postgraduate training in orthopedic manual therapy, advanced musculoskeletal assessment and evidence-based manipulative techniques. Completed her master's degree in 2022.",
   },
   {
-    year: "2022 – Present",
+    year: "UK-Certified Manual Therapist",
+    kind: "Education",
+    title: "Advanced Manual Therapy Certification",
+    place: "United Kingdom",
+    text: "UK-certified manual therapy qualification, adding advanced hands-on musculoskeletal assessment and treatment skills to her clinical practice.",
+  },
+  {
     kind: "Experience",
     title: "Senior Physiotherapist",
-    place: "AK Physiotherapy & Rehab, Islamabad",
-    text: "Providing personalised orthopedic and post-surgical rehabilitation, manual therapy and therapeutic exercise programmes for patients recovering from injury and surgery. Practicing since completing her master's degree.",
+    place: "Dr. Fizza Physiotherapy Clinic, Islamabad",
+    text: "Providing personalised orthopedic and post-surgical rehabilitation, manual therapy and therapeutic exercise programmes for patients recovering from injury and surgery.",
+  },
+  {
+    kind: "Experience",
+    title: "Senior Physiotherapist",
+    place: "Riphah International Hospital, Islamabad",
+    text: "Five years of hands-on clinical experience in orthopedic and post-surgical rehabilitation, manual therapy and patient assessment at Riphah International Hospital.",
   },
 ];
 
@@ -55,8 +67,9 @@ export default function Journey() {
             From pre-medical foundations to specialist musculoskeletal care.
           </h2>
           <p className="mt-4 text-[15px] leading-relaxed text-teal-900/60">
-            From F.Sc. in 2015 to completing her DPT in 2019, an M.OMPT master's
-            in 2022, and years of hands-on clinical practice since.
+            From F.Sc. in 2014 to completing her DPT in 2019, an M.OMPT master's
+            in 2022, UK-certified manual therapy, and years of hands-on clinical
+            practice since — including five years at Riphah International Hospital.
           </p>
         </motion.div>
 
@@ -68,7 +81,10 @@ export default function Journey() {
 
           <ol className="space-y-5 sm:space-y-7">
             {TIMELINE.map((item, i) => {
-              const Icon = item.kind === "Education" ? GraduationCap : Stethoscope;
+              const isEdu = item.kind === "Education";
+              const Icon = isEdu ? GraduationCap : Stethoscope;
+              // For experience entries, hide the year badge
+              const showYear = item.kind !== "Experience";
               return (
                 <motion.li
                   key={`${item.title}-${item.year}-${i}`}
@@ -78,15 +94,17 @@ export default function Journey() {
                   transition={{ duration: 0.6, delay: i * 0.06 }}
                   className="relative pl-14 sm:pl-20"
                 >
-                  <span className="absolute left-0 top-5 flex h-10 w-10 items-center justify-center rounded-full border border-teal-200/80 bg-white text-teal-700 shadow-soft sm:h-11 sm:w-11">
+                  <span className={`absolute left-0 top-5 flex h-10 w-10 items-center justify-center rounded-full border border-teal-200/80 bg-white text-teal-700 shadow-soft sm:h-11 sm:w-11 ${!showYear ? "hidden" : ""}`}>
                     <Icon size={17} strokeWidth={1.8} />
                   </span>
 
                   <article className="card p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-gold-300/70 hover:shadow-card">
                     <div className="flex flex-wrap items-center gap-3">
-                      <span className="inline-flex items-center rounded-full bg-teal-50 px-3 py-1 text-[12.5px] font-semibold text-teal-700">
-                        {item.year}
-                      </span>
+                      {showYear && (
+                        <span className="inline-flex items-center rounded-full bg-teal-50 px-3 py-1 text-[12.5px] font-semibold text-teal-700">
+                          {item.year}
+                        </span>
+                      )}
                       <span className="text-[10.5px] font-bold uppercase tracking-[0.16em] text-gold-600">
                         {item.kind}
                       </span>

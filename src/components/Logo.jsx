@@ -1,7 +1,7 @@
 import { useId } from "react";
 
 // Monogram badge used across the site: a deep teal tile, a fine gold hairline
-// ring, the "AK" initials and a gold pulse/heartbeat line.
+// ring, the "DF" initials (Dr. Fizza) and a gold pulse/heartbeat line.
 const BADGE_SIZES = { sm: 38, md: 46, lg: 58 };
 
 export default function Logo({
@@ -11,8 +11,8 @@ export default function Logo({
   className = "",
 }) {
   const uid = useId().replace(/:/g, "");
-  const badgeId = `ak-badge-${uid}`;
-  const goldId = `ak-gold-${uid}`;
+  const badgeId = `df-badge-${uid}`;
+  const goldId = `df-gold-${uid}`;
   const px = BADGE_SIZES[size] ?? BADGE_SIZES.md;
   const isLight = tone === "light";
 
@@ -25,7 +25,7 @@ export default function Logo({
       xmlns="http://www.w3.org/2000/svg"
       className="shrink-0"
       role="img"
-      aria-label="AK — Physiotherapy and Rehab monogram"
+      aria-label="DF — Dr. Fizza Physiotherapy Clinic monogram"
     >
       <defs>
         <linearGradient id={badgeId} x1="4" y1="2" x2="52" y2="54" gradientUnits="userSpaceOnUse">
@@ -63,7 +63,7 @@ export default function Logo({
         letterSpacing="-0.6"
         fill="#fbf7ef"
       >
-        AK
+        DF
       </text>
 
       <path
@@ -94,7 +94,7 @@ export default function Logo({
             isLight ? "text-gold-400" : "text-gold-600"
           }`}
         >
-          AK Physiotherapy &amp; Rehab
+          Dr. Fizza Physiotherapy Clinic
         </span>
       </span>
     </span>

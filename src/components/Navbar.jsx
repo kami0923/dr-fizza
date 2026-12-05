@@ -51,23 +51,31 @@ export default function Navbar() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "border-b border-teal-900/10 bg-sand-50/85 shadow-[0_14px_40px_-30px_rgba(11,43,38,0.7)] backdrop-blur-xl"
+          ? "border-b border-teal-900/10 bg-sand-50/95 shadow-lg backdrop-blur-xl"
           : "border-b border-transparent bg-transparent"
       }`}
     >
       {/* reading progress */}
       <motion.span
         style={{ scaleX: progress }}
-        className="absolute inset-x-0 bottom-0 block h-[2px] origin-left bg-gradient-to-r from-teal-600 via-gold-400 to-gold-600"
+        className="absolute inset-x-0 bottom-0 block h-[3px] origin-left bg-gradient-to-r from-teal-600 via-gold-500 to-teal-600"
         aria-hidden="true"
       />
 
-      <nav className="container-page flex h-[4.5rem] items-center justify-between gap-4 sm:h-20">
-        <a href="#top" className="rounded-2xl" aria-label={`${SITE.doctor} — home`}>
-          <Logo />
+      <nav className="container-page flex h-[4.5rem] items-center justify-between gap-4 sm:h-20 px-4 sm:px-0">
+        <a href="#top" className="flex items-center gap-3 rounded-2xl px-3 py-2 bg-white/80 backdrop-blur-sm border border-teal-900/10 hover:bg-white/90 transition-all" aria-label={`${SITE.doctor} — home`}>
+          <Logo size="sm" />
+          <span className="hidden sm:inline">
+            <span className="block font-display text-sm font-semibold tracking-tight text-teal-900">
+              Dr. Fizza, DPT, M.OMPT
+            </span>
+            <span className="block text-[10px] font-bold uppercase tracking-[0.15em] text-gold-600">
+              Dr. Fizza Physiotherapy Clinic
+            </span>
+          </span>
         </a>
 
-        <ul className="hidden items-center gap-1 lg:flex">
+        <ul className="hidden items-center gap-2 lg:flex">
           {NAV_LINKS.map((link) => {
             const isActive = active === link.href;
             return (
@@ -93,23 +101,24 @@ export default function Navbar() {
         <div className="hidden items-center gap-3 lg:flex">
           <a
             href={SITE.phoneHref}
-            className="hidden items-center gap-2 rounded-full border border-teal-900/15 px-4 py-2.5 text-sm font-semibold text-teal-900/85 transition-colors hover:border-teal-900/40 hover:bg-white/70 xl:inline-flex"
+            className="flex items-center gap-2 rounded-xl border border-teal-900/20 bg-white/80 px-4 py-2.5 text-sm font-semibold text-teal-900 backdrop-blur-sm transition-all hover:border-teal-600/50 hover:bg-white hover:shadow-sm"
           >
             <Phone size={15} className="text-teal-600" />
-            {SITE.phoneDisplay}
+            <span className="hidden sm:inline">{SITE.phoneDisplay}</span>
+            <span className="sm:hidden text-teal-600">📞</span>
           </a>
-          <a href={BOOK_LINK.href} className="btn-primary group px-5 py-2.5 text-sm">
+          <a href={BOOK_LINK.href} className="btn-primary group px-6 py-2.5 text-sm font-semibold">
             {BOOK_LINK.label}
             <ArrowUpRight
               size={16}
-              className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              className="transition-transform duration-300 group-hover:translate-x-1"
             />
           </a>
         </div>
 
         <button
           type="button"
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-teal-900/15 bg-white/70 text-teal-900 backdrop-blur transition-colors hover:bg-white lg:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-teal-900/20 bg-white/80 text-teal-900 backdrop-blur-sm transition-all hover:bg-white hover:shadow-sm lg:hidden"
           onClick={() => setOpen(true)}
           aria-label="Open navigation menu"
           aria-expanded={open}
@@ -138,7 +147,7 @@ export default function Navbar() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "tween", duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute right-0 top-0 flex h-full w-[86%] max-w-sm flex-col overflow-y-auto bg-gradient-to-b from-teal-900 via-teal-900 to-teal-950 px-7 pb-10 pt-7 text-sand-50 shadow-2xl"
+              className="absolute right-0 top-0 flex h-full w-full max-w-md flex-col overflow-y-auto bg-gradient-to-b from-teal-900 via-teal-900 to-teal-950 px-6 pb-10 pt-8 text-sand-50 shadow-2xl border-l border-teal-900/20"
             >
               <div className="flex items-center justify-between">
                 <Logo tone="light" size="sm" />
@@ -154,16 +163,16 @@ export default function Navbar() {
 
               <div className="mt-8 h-px w-full bg-gradient-to-r from-gold-400/70 to-transparent" />
 
-              <ul className="mt-6 flex flex-col gap-1">
+              <ul className="mt-8 flex flex-col gap-2">
                 {NAV_LINKS.map((link, i) => (
                   <li key={link.href}>
                     <a
                       href={link.href}
                       onClick={() => setOpen(false)}
-                      className="flex items-baseline gap-4 rounded-2xl px-3 py-3 transition-colors hover:bg-white/[0.06]"
+                      className="flex items-center gap-4 rounded-xl px-4 py-3 text-lg font-display transition-all duration-300 hover:bg-white/[0.05] hover:text-sand-50"
                     >
-                      <span className="font-display text-xs text-gold-400/80">0{i + 1}</span>
-                      <span className="font-display text-2xl leading-tight">{link.label}</span>
+                      <span className="w-8 text-gold-500 font-display text-sm">{i + 1}</span>
+                      {link.label}
                     </a>
                   </li>
                 ))}

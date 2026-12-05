@@ -93,7 +93,7 @@ export default function Hero() {
           <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-2.5 text-[13px] text-teal-900/65">
             <li className="inline-flex items-center gap-2">
               <BadgeCheck size={15} className="text-gold-600" />
-              DPT · Class of 2019
+              UK-Certified Manual Therapist
             </li>
             <li className="inline-flex items-center gap-2">
               <Languages size={15} className="text-gold-600" />
@@ -127,8 +127,8 @@ export default function Hero() {
               className="-left-3 top-20 sm:-left-10"
               delay={0.55}
               icon={BadgeCheck}
-              title="DPT · Class of 2019"
-              subtitle="Bachelor of Physical Therapy"
+              title="UK-Certified Manual Therapist"
+              subtitle="Advanced manual therapy certification"
             />
             <FloatCard
               className="-right-3 bottom-24 sm:-right-8"
@@ -147,7 +147,7 @@ export default function Hero() {
 
           {/* mobile credential strip (floating cards are hidden on small screens) */}
           <ul className="mt-6 flex flex-wrap justify-center gap-2 sm:hidden">
-            <li className="chip">DPT · Class of 2019</li>
+            <li className="chip">UK-Certified Manual Therapist</li>
             <li className="chip">Assessment first</li>
           </ul>
         </motion.div>
